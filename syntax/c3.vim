@@ -169,7 +169,7 @@ highlight link c3DataType Type
 highlight link c3UserType Type
 highlight link c3Constant Constant
 highlight link c3Bool Boolean
-highlight link c3Null Special
+highlight link c3Null Boolean
 
 highlight link c3CompileTime PreProc
 highlight link c3CompileTimeFunc PreProc
