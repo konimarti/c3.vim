@@ -10,7 +10,7 @@ Vim plugin for the [C3 Programming Language](https://c3-lang.org).
 - **Smart Indentation**: C-style bracket and control-flow indentation with support for `case`, `default`, `nextcase`, and doc contracts `<* ... *>`.
 - **Compiler Support (`:make`)**: Integrates with `c3c` and parses modern error/warning/note diagnostics into Vim's quickfix list (`file:line:col`).
 - **Code Formatting (`:C3Format`)**: Seamless formatting using `c3f` with optional format-on-save.
-- **Linting (`:C3Vet`)**: Runs [`c3vet`](https://github.com/konimarti/c3vet) and loads its findings into the quickfix list.
+- **Linting (`:C3Vet`)**: Runs [`c3vet`](https://github.com/konimarti/c3vet) and loads its findings into the quickfix list, with optional vet-on-save.
 - **Snippets**: [UltiSnips](https://github.com/SirVer/ultisnips) snippets for C3 0.8, such as `main`, `fn`, `struct`, `foreach` (`fore`) and `iftry`. See [`UltiSnips/c3.snippets`](UltiSnips/c3.snippets). They need UltiSnips installed and take precedence over the C3 snippets of `vim-snippets`.
 - **Update Check (`:C3Update`)**: Compares the installed `c3c`, `c3f` and `c3vet` with their latest GitHub releases.
 
@@ -71,6 +71,16 @@ let g:c3_vet_command = 'c3vet'
 
 " Pass additional options to the linter (default: '')
 let g:c3_vet_options = '--disable=float-equal'
+```
+
+Vet-on-save runs `:C3Vet` after each write. It is off by default:
+
+```vim
+" Enable vet-on-save (default: 0)
+let g:c3_vet_autosave = 1
+
+" Or per buffer
+let b:c3_vet_autosave = 1
 ```
 
 ### Update Check
