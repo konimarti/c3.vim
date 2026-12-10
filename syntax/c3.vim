@@ -71,7 +71,7 @@ syntax keyword c3Null null
 " --- Compile-Time Directives & Built-ins ($) ---
 syntax match c3CompileTimeVar display "\$[a-zA-Z_][a-zA-Z0-9_]*\>"
 syntax match c3CompileTime display "\$\%(if\|else\|endif\|switch\|case\|default\|endswitch\|for\|endfor\|foreach\|endforeach\)\>"
-syntax match c3CompileTimeFunc display "\$\%(assert\|defined\|echo\|embed\|error\|eval\|exec\|expand\|feat\|include\|reflect\|stringify\|Typefrom\|Typeof\|vaarg\)\>"
+syntax match c3CompileTimeFunc display "\$\%(assert\|defined\|echo\|embed\|error\|eval\|exec\|expand\|feat\|featdef\|include\|reflect\|stringify\|Typefrom\|Typeof\|vaarg\)\>"
 
 " --- Compiler Intrinsics ($$) ---
 syntax match c3Builtin "\$\$\w\+" display
@@ -199,7 +199,7 @@ highlight link c3LineComment Comment
 highlight link c3BlockComment Comment
 highlight link c3Contract Comment
 highlight link c3ContractRawString Comment
-highlight link c3ContractBoundary SpecialComment
+highlight link c3ContractBoundary Comment
 highlight link c3DocTag SpecialComment
 
 highlight link c3Operator Operator
