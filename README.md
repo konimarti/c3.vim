@@ -11,6 +11,7 @@ Vim plugin for the [C3 Programming Language](https://c3-lang.org).
 - **Compiler Support (`:make`)**: Integrates with `c3c` and parses modern error/warning/note diagnostics into Vim's quickfix list (`file:line:col`).
 - **Code Formatting (`:C3Format`)**: Seamless formatting using `c3f` with optional format-on-save.
 - **Linting (`:C3Vet`)**: Runs [`c3vet`](https://github.com/konimarti/c3vet) and loads its findings into the quickfix list.
+- **Snippets**: [UltiSnips](https://github.com/SirVer/ultisnips) snippets for C3 0.8, such as `main`, `fn`, `struct`, `foreach` (`fore`) and `iftry`. See [`UltiSnips/c3.snippets`](UltiSnips/c3.snippets). They need UltiSnips installed and take precedence over the C3 snippets of `vim-snippets`.
 - **Update Check (`:C3Update`)**: Compares the installed `c3c`, `c3f` and `c3vet` with their latest GitHub releases.
 
 ## Installation

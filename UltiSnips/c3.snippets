@@ -1,0 +1,459 @@
+# UltiSnips snippets for the C3 language (filetype: c3)
+# Targets C3 0.8 (alias/typedef, faultdef, Type{...} generics, `?` optionals)
+
+# above the default 0, so these replace the c3 snippets of honza/vim-snippets
+priority 1
+
+# ---------------------------------------------------------------- module/imports
+snippet mod "module declaration" b
+module ${1:`!p snip.rv = snip.basename.replace('-', '_')`};
+$0
+endsnippet
+
+snippet imp "import" b
+import ${1:std::io};
+$0
+endsnippet
+
+snippet impio "import std::io" b
+import std::io;
+endsnippet
+
+snippet impc "import std::collections" b
+import std::collections;
+endsnippet
+
+# ---------------------------------------------------------------- functions
+snippet main "main function" b
+fn void main()
+{
+	${0:io::printn("Hello, World!");}
+}
+endsnippet
+
+snippet mainargs "main with args" b
+fn int main(String[] args)
+{
+	${0:io::printn("Hello, World!");}
+	return 0;
+}
+endsnippet
+
+snippet hello "hello world program" b
+module ${1:hello};
+import std::io;
+
+fn void main()
+{
+	io::printn("${2:Hello, World!}");
+}
+endsnippet
+
+snippet fn "function" b
+fn ${1:void} ${2:name}(${3})
+{
+	$0
+}
+endsnippet
+
+snippet fno "function returning optional" b
+fn ${1:int}? ${2:name}(${3})
+{
+	$0
+}
+endsnippet
+
+snippet fnm "method on a type" b
+fn ${1:void} ${2:Type}.${3:name}($2* self${4})
+{
+	$0
+}
+endsnippet
+
+snippet fni "inline one-line function" b
+fn ${1:int} ${2:name}(${3:int x}) => ${4:x};
+endsnippet
+
+snippet fnt "test function" b
+fn void ${1:test_name}() @test
+{
+	$0
+}
+endsnippet
+
+snippet doc "contract doc comment" b
+<*
+ ${1:Description.}
+
+ @param ${2:name} : "${3:description}"
+ @require ${4:condition}
+ @return "${5:description}"
+*>
+endsnippet
+
+snippet req "@require" b
+@require ${1:condition} : "${2:message}"
+endsnippet
+
+snippet ens "@ensure" b
+@ensure ${1:condition} : "${2:message}"
+endsnippet
+
+# ---------------------------------------------------------------- types
+snippet struct "struct" b
+struct ${1:Name}
+{
+	${2:int} ${3:field};
+	$0
+}
+endsnippet
+
+snippet union "union" b
+union ${1:Name}
+{
+	${2:int} ${3:a};
+	${4:float} ${5:b};
+}
+endsnippet
+
+snippet enum "enum" b
+enum ${1:Name} : ${2:int}
+{
+	${3:VALUE_A},
+	${4:VALUE_B},
+	$0
+}
+endsnippet
+
+snippet constset "constant set" b
+constset ${1:Name} : inline ${2:int}
+{
+	${3:A} = ${4:1},
+	${5:B} = ${6:2},
+}
+endsnippet
+
+snippet bitstruct "bitstruct" b
+bitstruct ${1:Name} : ${2:char}
+{
+	bool ${3:flag_a} : 0;
+	bool ${4:flag_b} : 1;
+}
+endsnippet
+
+snippet faultdef "fault definitions" b
+faultdef ${1:NOT_FOUND}, ${2:INVALID};
+endsnippet
+
+snippet iface "interface" b
+interface ${1:Name}
+{
+	fn ${2:void} ${3:method}(${4});
+}
+endsnippet
+
+snippet alias "alias" b
+alias ${1:Name} = ${2:int};
+endsnippet
+
+snippet aliasfn "function pointer alias" b
+alias ${1:Callback} = fn ${2:void}(${3:int});
+endsnippet
+
+snippet typedef "distinct type" b
+typedef ${1:Name} = ${2:int};
+endsnippet
+
+snippet alist "generic List alias" b
+alias ${1:IntList} = List{${2:int}};
+endsnippet
+
+# ---------------------------------------------------------------- control flow
+snippet if "if" b
+if (${1:condition})
+{
+	$0
+}
+endsnippet
+
+snippet ife "if / else" b
+if (${1:condition})
+{
+	${2}
+}
+else
+{
+	$0
+}
+endsnippet
+
+snippet eif "else if" b
+else if (${1:condition})
+{
+	$0
+}
+endsnippet
+
+snippet else "else" b
+else
+{
+	$0
+}
+endsnippet
+
+snippet for "for loop" b
+for (${1:usz} ${2:i} = 0; $2 < ${3:n}; $2++)
+{
+	$0
+}
+endsnippet
+
+snippet fore "foreach" b
+foreach (${1:x} : ${2:collection})
+{
+	$0
+}
+endsnippet
+
+snippet fori "foreach with index" b
+foreach (${1:i}, ${2:x} : ${3:collection})
+{
+	$0
+}
+endsnippet
+
+snippet forr "foreach by reference" b
+foreach (&${1:x} : ${2:collection})
+{
+	$0
+}
+endsnippet
+
+snippet while "while" b
+while (${1:condition})
+{
+	$0
+}
+endsnippet
+
+snippet do "do while" b
+do
+{
+	$0
+} while (${1:condition});
+endsnippet
+
+snippet switch "switch" b
+switch (${1:value})
+{
+	case ${2:0}:
+		${3}
+	default:
+		$0
+}
+endsnippet
+
+snippet case "case" b
+case ${1:value}:
+	$0
+endsnippet
+
+snippet nextcase "nextcase" b
+nextcase ${1:value};
+endsnippet
+
+# ---------------------------------------------------------------- optionals / faults
+snippet iftry "if (try ...)" b
+if (try ${1:x} = ${2:call()})
+{
+	$0
+}
+endsnippet
+
+snippet ifcatch "if (catch ...)" b
+if (catch ${1:err} = ${2:call()})
+{
+	$0
+}
+endsnippet
+
+snippet try "try / catch via rethrow" b
+${1:int} ${2:x} = ${3:call()}!;
+endsnippet
+
+snippet orelse "optional with default" b
+${1:int} ${2:x} = ${3:call()} ?? ${4:0};
+endsnippet
+
+snippet fault "return a fault" b
+return ${1:NOT_FOUND}~;
+endsnippet
+
+snippet switchc "switch on caught fault" b
+switch (@catch(${1:call()}))
+{
+	case ${2:NOT_FOUND}:
+		${3}
+	default:
+		$0
+}
+endsnippet
+
+# ---------------------------------------------------------------- defer / memory
+snippet defer "defer" b
+defer ${1:free(ptr)};
+endsnippet
+
+snippet deferb "defer block" b
+defer
+{
+	$0
+}
+endsnippet
+
+snippet defercatch "defer catch" b
+defer catch ${1:io::printn("failed");}
+endsnippet
+
+snippet defertry "defer try" b
+defer try ${1:io::printn("succeeded");}
+endsnippet
+
+snippet pool "temp allocator pool" b
+@pool()
+{
+	$0
+};
+endsnippet
+
+snippet new "mem::new" w
+mem::new(${1:Type})
+endsnippet
+
+snippet newa "mem::new_array" w
+mem::new_array(${1:Type}, ${2:n})
+endsnippet
+
+snippet talloc "temp allocation" w
+mem::tnew(${1:Type})
+endsnippet
+
+# ---------------------------------------------------------------- macros / compile time
+snippet macro "macro" b
+macro ${1:name}(${2:x})
+{
+	$0
+}
+endsnippet
+
+snippet macrot "type-generic macro" b
+macro @${1:name}(${2:#expr}, ${3:$Type})
+{
+	$0
+}
+endsnippet
+
+snippet macroa "@-macro" b
+macro @${1:name}(${2:#expr})
+{
+	$0
+}
+endsnippet
+
+snippet cif "compile-time if" b
+$if ${1:condition}:
+	$0
+$endif
+endsnippet
+
+snippet cife "compile-time if / else" b
+$if ${1:condition}:
+	${2}
+$else
+	$0
+$endif
+endsnippet
+
+snippet cfor "compile-time foreach" b
+$foreach ${1:\$x} : ${2:\$list}:
+	$0
+$endforeach
+endsnippet
+
+snippet cswitch "compile-time switch" b
+$switch ${1:\$Type}:
+	$case ${2:int}:
+		${3}
+	$default:
+		$0
+$endswitch
+endsnippet
+
+snippet cassert "compile-time assert" b
+\$assert ${1:condition} : "${2:message}";
+endsnippet
+
+snippet generic "generic module" b
+module ${1:name} <${2:Type}>;
+
+$0
+endsnippet
+
+snippet attr "attribute" w
+@${1:inline}
+endsnippet
+
+# ---------------------------------------------------------------- io / debug
+snippet pr "io::printn" b
+io::printn(${1:"${2:text}"});
+endsnippet
+
+snippet prf "io::printfn" b
+io::printfn("${1:%s}", ${2:value});
+endsnippet
+
+snippet pf "io::printf" b
+io::printf("${1:%s}", ${2:value});
+endsnippet
+
+snippet eprf "io::eprintfn (stderr)" b
+io::eprintfn("${1:%s}", ${2:value});
+endsnippet
+
+snippet assert "assert" b
+assert(${1:condition}, "${2:message}");
+endsnippet
+
+snippet unreach "unreachable" b
+unreachable("${1:message}");
+endsnippet
+
+snippet asm "inline asm block" b
+asm
+{
+	$0
+}
+endsnippet
+
+# ---------------------------------------------------------------- misc
+snippet ext "extern function" b
+extern fn ${1:int} ${2:name}(${3}) @cname("${4:c_name}");
+endsnippet
+
+snippet const "constant" b
+const ${1:int} ${2:NAME} = ${3:0};
+endsnippet
+
+snippet var "var (inferred, macros and lambdas only)" b
+var ${1:x} = ${2:value};
+endsnippet
+
+snippet lambda "lambda" w
+fn ${1:int}(${2:int x}) => ${3:x}
+endsnippet
+
+snippet cmt "block comment" b
+/*
+ * ${1}
+ */
+endsnippet
